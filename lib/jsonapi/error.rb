@@ -15,7 +15,7 @@ module JSONAPI
       @source         = options[:source]
       @links          = options[:links]
 
-      @status         = Rack::Utils::SYMBOL_TO_STATUS_CODE[options[:status]].to_s
+      @status         = options[:status] ? Rack::Utils.status_code(options[:status]).to_s : nil
       @meta           = options[:meta]
     end
 

@@ -12,7 +12,7 @@ platforms :ruby do
   if version.start_with?('4.2', '5.0')
     gem 'sqlite3', '~> 1.3.13'
   else
-    gem 'sqlite3', '~> 1.4'
+    gem 'sqlite3'
   end
 end
 
@@ -25,3 +25,5 @@ when 'default'
 else
   gem 'railties', "~> #{version}"
 end
+
+gem 'pry'

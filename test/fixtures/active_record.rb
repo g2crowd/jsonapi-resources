@@ -8,6 +8,8 @@ end
 
 ### DATABASE
 ActiveRecord::Schema.define do
+  execute 'PRAGMA foreign_keys = OFF'
+
   create_table :people, force: true do |t|
     t.string     :name
     t.string     :email
@@ -287,8 +289,8 @@ ActiveRecord::Schema.define do
 
   create_table :related_things, force: true  do |t|
     t.string :name
-    t.references :from, references: :thing
-    t.references :to, references: :thing
+    t.references :from, foreign_key: { to_table: :things }
+    t.references :to, foreign_key: { to_table: :things }
 
     t.timestamps null: false
   end
@@ -339,6 +341,8 @@ ActiveRecord::Schema.define do
     t.belongs_to :list
   end
   # special cases
+
+  execute 'PRAGMA foreign_keys = ON'
 end
 
 ### MODELS

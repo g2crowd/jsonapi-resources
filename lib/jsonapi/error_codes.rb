@@ -28,6 +28,14 @@ module JSONAPI
   LOCKED = '423'
   INTERNAL_SERVER_ERROR = '500'
 
+  # Rack 3.2+ renamed :unprocessable_entity to :unprocessable_content.
+  # Resolve the correct symbol once at load time for cross-version compatibility.
+  UNPROCESSABLE_STATUS = if Rack::Utils::SYMBOL_TO_STATUS_CODE.key?(:unprocessable_content)
+                           :unprocessable_content
+                         else
+                           :unprocessable_entity
+                         end
+
   TEXT_ERRORS =
     { VALIDATION_ERROR => 'VALIDATION_ERROR',
       INVALID_RESOURCE => 'INVALID_RESOURCE',
